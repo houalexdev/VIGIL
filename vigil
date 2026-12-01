@@ -54,12 +54,7 @@ def _candidates() -> list[str]:
     if env:
         raw.append(env)
     raw.append(sys.executable)
-    raw += [
-        str(ROOT / ".venv" / "bin" / "python"),
-        str(ROOT / "venv" / "bin" / "python"),
-        os.path.expanduser("~/.workbuddy/binaries/python/envs/default/bin/python"),
-        "python3",
-    ]
+
     # 去重只按「路径字符串」做，绝不能按 realpath：
     # venv 的 bin/python 通常是指向 base python 的软链，两者 realpath 相同，
     # 但 sys.prefix / site-packages 完全不同——按 realpath 去重会把 venv 整个漏掉。
